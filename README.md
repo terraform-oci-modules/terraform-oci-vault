@@ -15,6 +15,8 @@ rationale.
 Secrets (`oci_vault_secret`) are handled by the separate `terraform-oci-secret`
 module, which takes a `vault_id` from this one.
 
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/vault/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/vault/oci). The same `source` works with `terraform init` and `tofu init`.
+
 ## Usage
 
 ```hcl
