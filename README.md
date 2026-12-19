@@ -4,14 +4,6 @@ Terraform module which creates **Vault (KMS)** resources on Oracle Cloud
 Infrastructure (OCI): a vault and the master encryption keys inside it, optionally
 replicated to a second region.
 
-Designed to be familiar to users of the [terraform-aws-modules/kms/aws](https://github.com/terraform-aws-modules/terraform-aws-kms)
-module, mapped to the primitives OCI actually has. AWS KMS and OCI KMS are
-structurally different: OCI keys live inside a managed **Vault**, key access is
-IAM policy (there is no key policy, no grants, no aliases), and deletion is always
-*scheduled* rather than immediate. See
-[docs/feature_parity.md](docs/feature_parity.md) for the full mapping and design
-rationale.
-
 Secrets (`oci_vault_secret`) are handled by the separate `terraform-oci-secret`
 module, which takes a `vault_id` from this one.
 
@@ -219,7 +211,13 @@ deletion is always scheduled days out, so real apply/destroy tests cannot clean
 up after themselves. See [docs/testing.md](docs/testing.md), which also covers
 running a real apply by hand.
 
-## AWS to OCI feature parity
+## Coming from AWS
+
+Designed to be familiar to users of the [terraform-aws-modules/kms/aws](https://github.com/terraform-aws-modules/terraform-aws-kms)
+module, mapped to the primitives OCI actually has. AWS KMS and OCI KMS are
+structurally different: OCI keys live inside a managed **Vault**, key access is
+IAM policy (there is no key policy, no grants, no aliases), and deletion is always
+*scheduled* rather than immediate.
 
 See [docs/feature_parity.md](docs/feature_parity.md) for the full comparison
 against `terraform-aws-modules/kms/aws`: feature, variable and output mapping,
@@ -228,7 +226,7 @@ implemented.
 
 ## Related Projects
 
-### Official Oracle module
+### Other OCI modules
 
 Oracle maintains official KMS building blocks under
 [oracle-terraform-modules](https://github.com/oracle-terraform-modules).
